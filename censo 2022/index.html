@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Censo 2022 · Tablero de Argentina y Catamarca</title>
+  <meta name="description" content="Tablero interactivo con los datos del Censo 2022: población por provincia, pirámide de edades, servicios del hogar y evolución histórica. Hecho desde Catamarca." />
+  <meta name="theme-color" content="#FFF9F1" />
+  <meta property="og:title" content="Censo 2022 · Tablero de Argentina y Catamarca" />
+  <meta property="og:description" content="Población, hogares y servicios del Censo 2022 en gráficos interactivos." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <a class="salto" href="#tablero">Saltar al tablero</a>
+
+  <div class="fondo" aria-hidden="true">
+    <span class="fondo__mancha fondo__mancha--rosa"></span>
+    <span class="fondo__mancha fondo__mancha--crema"></span>
+    <span class="fondo__trama"></span>
+  </div>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="#inicio" aria-label="Ir al inicio">
+        <span class="marca__sello" aria-hidden="true">22</span>
+        <span class="marca__texto">
+          <span class="marca__chico">Tablero abierto</span>
+          <strong>Censo &amp; Catamarca</strong>
+        </span>
+      </a>
+
+      <nav class="navegacion" aria-label="Secciones del sitio">
+        <a href="#resumen">Resumen</a>
+        <a href="#tablero">Tablero</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#catamarca">Catamarca</a>
+        <a href="#datos">Datos</a>
+      </nav>
+
+      <a class="boton boton--fantasma boton--chico" href="datos/datos_censo_2022.xlsx" download>
+        Descargar planilla
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================== HERO ============================== -->
+    <section id="inicio" class="hero contenedor">
+      <div class="hero__texto">
+        <p class="eyebrow"><span class="punto" aria-hidden="true"></span> INDEC · Censo 2022 · Datos definitivos</p>
+        <h1>El país en <em>números</em>, contado desde Catamarca.</h1>
+        <p class="hero__bajada">
+          Población, hogares y servicios del Censo 2022 reunidos en un tablero abierto.
+          Filtrá, compará y explorá catorce hojas de datos oficiales convertidas en gráficos.
+        </p>
+        <div class="hero__acciones">
+          <a class="boton boton--primario" href="#tablero">
+            Explorar el tablero
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </a>
+          <a class="boton boton--secundario" href="#datos">Conocer los datos</a>
+        </div>
+        <dl class="hero__fichas">
+          <div><dt>Jurisdicciones</dt><dd>24</dd></div>
+          <div><dt>Departamentos de Catamarca</dt><dd>16</dd></div>
+          <div><dt>Grupos de edad</dt><dd>21</dd></div>
+        </dl>
+      </div>
+
+      <aside class="hero__tarjeta" aria-label="Datos destacados de Catamarca">
+        <div class="hero__cinta" aria-hidden="true"></div>
+        <p class="hero__tarjeta-etiqueta">Población de Catamarca</p>
+        <p class="hero__cifra" data-contador="429562">429.562</p>
+        <p class="hero__tarjeta-nota">
+          Uno de cada 107 habitantes del país vive en la provincia.
+        </p>
+        <div class="hero__proporcion" role="img" aria-label="Catamarca representa el 1,1 por ciento de la población del país">
+          <span class="hero__proporcion-relleno"></span>
+        </div>
+        <ul class="hero__lista">
+          <li><span>Hogares</span><strong>135.153</strong></li>
+          <li><span>Superficie</span><strong>101.486 km²</strong></li>
+          <li><span>Densidad</span><strong>4,2 hab/km²</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ============================ RESUMEN ============================= -->
+    <section id="resumen" class="seccion contenedor">
+      <header class="seccion__cabecera">
+        <p class="eyebrow">Resumen</p>
+        <h2>Seis números para empezar</h2>
+        <p class="seccion__bajada">
+          Los indicadores clave del operativo, con la comparación entre el total del país y Catamarca.
+          Todos los valores son del año 2022.
+        </p>
+      </header>
+
+      <div class="tarjetas" id="tarjetas-resumen">
+        <noscript>
+          <p class="aviso">Este tablero necesita JavaScript para mostrar los gráficos y las tarjetas.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============================ TABLERO ============================= -->
+    <section id="tablero" class="seccion contenedor">
+      <header class="seccion__cabecera">
+        <p class="eyebrow">Tablero · 01 a 04</p>
+        <h2>Cuatro formas de mirar el censo</h2>
+        <p class="seccion__bajada">
+          Cada panel tiene sus propios filtros. Podés tocar una barra del primer gráfico para
+          comparar esa provincia con el país en el radar.
+        </p>
+      </header>
+
+      <!-- Panel 01 -->
+      <article class="panel">
+        <div class="panel__cabecera">
+          <div class="panel__titulo">
+            <p class="panel__etiqueta">01 · Población</p>
+            <h3>Cuántos habitantes tiene cada provincia</h3>
+            <p class="panel__detalle">Barras horizontales ordenadas por cantidad de habitantes. Catamarca queda resaltada.</p>
+          </div>
+          <div class="panel__controles">
+            <div class="segmentado" role="group" aria-label="Año del censo">
+              <button type="button" class="segmentado__boton" data-anio="2010" aria-pressed="false">2010</button>
+              <button type="button" class="segmentado__boton is-activo" data-anio="2022" aria-pressed="true">2022</button>
+            </div>
+            <label class="campo">
+              <span>Orden</span>
+              <select id="orden-provincias">
+                <option value="desc">Mayor a menor</option>
+                <option value="asc">Menor a mayor</option>
+                <option value="alfabetico">Alfabético</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="panel__lienzo panel__lienzo--alto">
+          <canvas id="grafico-provincias" role="img" aria-label="Población de cada provincia argentina según el censo 2022">
+            Población por provincia: Buenos Aires 17.523.996; Córdoba 3.840.905; Santa Fe 3.549.908; Catamarca 429.562.
+          </canvas>
+        </div>
+        <p class="panel__pie">
+          Fuente: INDEC, Censo 2022. La Ciudad Autónoma de Buenos Aires se cuenta como jurisdicción propia.
+        </p>
+      </article>
+
+      <div class="rejilla rejilla--dos">
+        <!-- Panel 02 -->
+        <article class="panel">
+          <div class="panel__cabecera panel__cabecera--apilada">
+            <div class="panel__titulo">
+              <p class="panel__etiqueta">02 · Edades</p>
+              <h3>Pirámide de población</h3>
+              <p class="panel__detalle">Población del país por grupo de edad y sexo registrado al nacer.</p>
+            </div>
+            <div class="segmentado" role="group" aria-label="Sexo registrado al nacer">
+              <button type="button" class="segmentado__boton is-activo" data-sexo="total" aria-pressed="true">Total</button>
+              <button type="button" class="segmentado__boton" data-sexo="mujeres" aria-pressed="false">Mujeres</button>
+              <button type="button" class="segmentado__boton" data-sexo="varones" aria-pressed="false">Varones</button>
+            </div>
+          </div>
+          <div class="panel__lienzo">
+            <canvas id="grafico-edades" role="img" aria-label="Pirámide de población por grupo de edad y sexo">
+              Pirámide de población: el grupo de 5 a 9 años es el más numeroso, con 3.599.247 personas.
+            </canvas>
+          </div>
+          <p class="panel__pie">El grupo más numeroso es el de 5 a 9 años; el de 100 años y más reúne 6.293 personas.</p>
+        </article>
+
+        <!-- Panel 03 -->
+        <article class="panel" id="panel-radar">
+          <div class="panel__cabecera panel__cabecera--apilada">
+            <div class="panel__titulo">
+              <p class="panel__etiqueta">03 · Comparación</p>
+              <h3>Acceso a servicios, provincia por provincia</h3>
+              <p class="panel__detalle">Porcentaje de hogares con cada servicio, frente al promedio del país.</p>
+            </div>
+            <label class="campo">
+              <span>Provincia</span>
+              <select id="provincia-radar"></select>
+            </label>
+          </div>
+          <div class="panel__lienzo">
+            <canvas id="grafico-radar" role="img" aria-label="Comparación de acceso a servicios entre una provincia y el total del país">
+              Comparación de servicios: Catamarca tiene 93,8 % de hogares con agua de red, 51,6 % con cloaca y 63,7 % con internet.
+            </canvas>
+          </div>
+          <p class="panel__pie">
+            Obra social o prepaga, medido sobre personas: 60,9 % en el país y 56,5 % en Catamarca.
+          </p>
+        </article>
+      </div>
+
+      <!-- Panel 04 -->
+      <article class="panel">
+        <div class="panel__cabecera">
+          <div class="panel__titulo">
+            <p class="panel__etiqueta">04 · Serie histórica</p>
+            <h3>De 1,8 a 45,9 millones de habitantes</h3>
+            <p class="panel__detalle">Población total del país en cada censo nacional y peso de los mayores de 65 años.</p>
+          </div>
+          <div class="segmentado" role="group" aria-label="Series a mostrar">
+            <button type="button" class="segmentado__boton is-activo" data-serie="ambas" aria-pressed="true">Ambas</button>
+            <button type="button" class="segmentado__boton" data-serie="poblacion" aria-pressed="false">Población</button>
+            <button type="button" class="segmentado__boton" data-serie="mayores" aria-pressed="false">Mayores de 65</button>
+          </div>
+        </div>
+        <div class="panel__lienzo">
+          <canvas id="grafico-censos" role="img" aria-label="Evolución de la población argentina en los censos de 1869 a 2022">
+            La población pasó de 1.830.214 habitantes en 1869 a 45.892.285 en 2022.
+          </canvas>
+        </div>
+        <p class="panel__pie">
+          La población se multiplicó por 25 en 153 años. Los mayores de 65 años pasaron del 7 % al 11,8 % entre 1970 y 2022.
+        </p>
+      </article>
+    </section>
+
+    <!-- =========================== SERVICIOS =========================== -->
+    <section id="servicios" class="seccion contenedor">
+      <header class="seccion__cabecera">
+        <p class="eyebrow">Mapa de calor</p>
+        <h2>Servicios en el hogar, de un vistazo</h2>
+        <p class="seccion__bajada">
+          Cada celda es el porcentaje de hogares de esa provincia con el servicio.
+          Cuanto más intenso el rosa, mayor la cobertura.
+        </p>
+      </header>
+
+      <div class="panel panel--tabla">
+        <div class="panel__cabecera">
+          <div class="panel__titulo">
+            <p class="panel__etiqueta">05 · Vivienda y conectividad</p>
+            <h3>Cinco servicios, veinticuatro jurisdicciones</h3>
+          </div>
+          <div class="panel__controles">
+            <label class="campo campo--busqueda">
+              <span>Buscar</span>
+              <input id="buscar-provincia" type="search" placeholder="Ej.: Catamarca" autocomplete="off" />
+            </label>
+            <label class="campo">
+              <span>Ordenar por</span>
+              <select id="orden-servicios">
+                <option value="alfabetico">Provincia</option>
+                <option value="internet" selected>Internet</option>
+                <option value="cloaca">Cloaca</option>
+                <option value="agua">Agua de red</option>
+                <option value="gasRed">Gas de red</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="tabla-ayuda">Deslizá la tabla para ver todas las columnas <span aria-hidden="true">→</span></p>
+
+        <div class="tabla-envoltura">
+          <table class="tabla-servicios">            <caption class="visualmente-oculto">
+              Porcentaje de hogares con cada servicio, por provincia. Año 2022.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Provincia</th>
+                <th scope="col">Agua de red</th>
+                <th scope="col">Cloaca</th>
+                <th scope="col">Gas de red</th>
+                <th scope="col">Internet</th>
+                <th scope="col">Computadora</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-servicios"></tbody>
+          </table>
+          <p class="tabla-vacia" id="tabla-vacia" hidden>No hay provincias que coincidan con la búsqueda.</p>
+        </div>
+        <p class="panel__pie">
+          Porcentajes sobre el total de hogares de cada jurisdicción. Fuente: INDEC, Censo 2022.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================== CATAMARCA =========================== -->
+    <section id="catamarca" class="seccion contenedor">
+      <header class="seccion__cabecera">
+        <p class="eyebrow">Foco provincial</p>
+        <h2>Los dieciséis departamentos de Catamarca</h2>
+        <p class="seccion__bajada">
+          Población de 2022 y cuánto creció cada departamento respecto de 2010.
+          Capital concentra el 43,5 % de los habitantes de la provincia.
+        </p>
+      </header>
+
+      <div class="panel">
+        <div class="panel__cabecera">
+          <div class="panel__titulo">
+            <p class="panel__etiqueta">06 · Departamentos</p>
+            <h3>Crecimiento desigual entre el valle y la puna</h3>
+            <p class="panel__detalle">Antofagasta de la Sierra creció 40,8 %; Andalgalá, 8,5 %.</p>
+          </div>
+          <label class="campo">
+            <span>Ordenar por</span>
+            <select id="orden-departamentos">
+              <option value="poblacion" selected>Población 2022</option>
+              <option value="crecimiento">Crecimiento 2010-2022</option>
+              <option value="alfabetico">Nombre</option>
+            </select>
+          </label>
+        </div>
+
+        <ul class="departamentos" id="lista-departamentos"></ul>
+        <p class="panel__pie">
+          Barra: población 2022 en relación con el departamento más poblado. La cifra de la derecha es la variación porcentual desde 2010.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================= DATOS ============================== -->
+    <section id="datos" class="seccion contenedor">
+      <div class="datos">
+        <div class="datos__texto">
+          <p class="eyebrow">Datos abiertos</p>
+          <h2>Todo el tablero sale de una planilla</h2>
+          <p>
+            Los números provienen de las catorce hojas del archivo <strong>datos_censo_2022.xlsx</strong>,
+            armado a partir de los resultados definitivos del Censo Nacional de Población, Hogares y Viviendas 2022.
+            No se estimó ni completó ningún valor: lo que se ve es lo que dice la planilla.
+          </p>
+          <ul class="datos__hojas">
+            <li>Totales país y provincia</li>
+            <li>Población por provincia</li>
+            <li>Combustible para cocinar</li>
+            <li>Servicios por provincia</li>
+            <li>Catamarca vs. país</li>
+            <li>Densidad e internet</li>
+            <li>Censos 1869-2022</li>
+            <li>Mayores de 65 años</li>
+            <li>Salud y sexo</li>
+            <li>Educación</li>
+            <li>Nivel educativo</li>
+            <li>Edades</li>
+            <li>Departamentos</li>
+            <li>Índice de hojas</li>
+          </ul>
+          <div class="datos__acciones">
+            <a class="boton boton--primario" href="datos/datos_censo_2022.xlsx" download>Descargar la planilla (.xlsx)</a>
+            <a class="boton boton--secundario" href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">
+              Ver la fuente en INDEC
+            </a>
+          </div>
+        </div>
+
+        <aside class="datos__nota" aria-label="Notas metodológicas">
+          <h3>Cómo leer los datos</h3>
+          <ul>
+            <li>Los porcentajes de servicios se calculan sobre el total de hogares de cada jurisdicción.</li>
+            <li>La cobertura de salud y el sexo registrado al nacer se miden sobre personas.</li>
+            <li>Los valores están tal como figuran en la planilla original, sin redondeos adicionales.</li>
+            <li>Los gráficos se generan en el navegador con Chart.js; no hay servidor ni base de datos.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <p>
+        <strong>Tablero Censo 2022</strong> · Datos: INDEC · Hecho en Catamarca.
+      </p>
+      <p class="pie__chico">
+        Sitio estático · <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a> ·
+        <a href="https://github.com/" target="_blank" rel="noopener">Código en GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
